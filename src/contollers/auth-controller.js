@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Router } from "express";
 import { AUTH_COOKIE_NAME } from "../constants.js";
 import authService from "../services/auth-service.js";
@@ -59,6 +60,11 @@ authController.post('/login', async (req, res) => {
 authController.get('/logout',(req, res) => {
 	res.clearCookie(AUTH_COOKIE_NAME);
 	res.redirect('/');
+});
+
+
+authController.get('/isAuth',(req, res) => {
+	res.json(req.user);
 });
 
 export default authController;

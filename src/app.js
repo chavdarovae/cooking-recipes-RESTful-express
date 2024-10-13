@@ -5,6 +5,7 @@ import express from 'express';
 import handlebars from 'express-handlebars';
 import mongoose from 'mongoose';
 import routes from './routes.js';
+import { authMiddlewar } from './middleware/auth-middleware.js';
 
 const app = express();
 // Setup DB
@@ -24,6 +25,7 @@ app.set('view engine', 'hbs');
 app.use('/static', express.static('src/public'));
 app.use(express.urlencoded({extended: false}));
 app.use(cookieParser());
+app.use(authMiddlewar);
 app.use(routes);
 
 app.listen(3000, ()=>{ console.log('Server is running on port http://localhost:3000')});
