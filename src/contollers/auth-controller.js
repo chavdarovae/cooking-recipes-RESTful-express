@@ -7,7 +7,9 @@ import { getErrorMessage } from "../utils/error-utils.js";
 const authController = Router();
 
 
-// register 
+/**
+ * Register
+ */
 authController.get('/register', (req, res) => {
     res.render('auth/register', { pageTitle: 'Registration Page' });
 });
@@ -21,7 +23,7 @@ authController.post('/register', async(req, res) => {
 		const token = await authService.register(username, email, password, rePassword);
 		
 		// add token to cookie
-		res.cookie(AUTH_COOKIE_NAME, token);
+		addTokenToCookie(AUTH_COOKIE_NAME, token, res);
 		
 		//redirect to home
 		res.redirect('/');
@@ -31,8 +33,9 @@ authController.post('/register', async(req, res) => {
 });
 
 
-// login 
-
+/**
+ * Login
+ */
 authController.get('/login', (req, res) => {
     res.render('auth/login', {pageTitle: 'Login Page'});
 });
@@ -46,7 +49,7 @@ authController.post('/login', async (req, res) => {
 		const token = await authService.login(email, password);
 
 		// add token to cookie
-		res.cookie(AUTH_COOKIE_NAME, token);
+		addTokenToCookie(AUTH_COOKIE_NAME, token, res);
 
 		//redirect to home
 		res.redirect('/');
@@ -56,15 +59,28 @@ authController.post('/login', async (req, res) => {
 });
 
 
-// logout
+/**
+ * Logout
+ */
 authController.get('/logout',(req, res) => {
 	res.clearCookie(AUTH_COOKIE_NAME);
 	res.redirect('/');
 });
 
 
+/**
+ * Dev paths
+ */
 authController.get('/isAuth',(req, res) => {
 	res.json(req.user);
 });
+
+
+/**
+ * Private functions
+ */
+function addTokenToCookie(cookieName, token, res) {
+ 	res.cookie(AUTH_COOKIE_NAME, token, { httpOnly: true });
+};
 
 export default authController;

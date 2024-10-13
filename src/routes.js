@@ -4,10 +4,13 @@ import homeController from "./contollers/home-controller.js";
 
 const routes = Router();
 
-// TODO: Add controllers
+// Add controllers
 routes.use(homeController);
 routes.use('/auth', authController);
 
+
+
+// Add 404 handling
 routes.all('*', (req, res) => {
     res.render('home/404', {pageTitle: 'Page not found'})
 });

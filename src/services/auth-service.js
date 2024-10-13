@@ -5,11 +5,11 @@ import User from "../models/User.js";
 
 const authService = {
 	register: async (username, email, password, rePassword) => {
-		// TODO: Check mismatch
+		// Check mismatch
 		if(password !== rePassword) {
 			throw new Error('Password mismatch!')
 		}
-		// TODO: Check for occupied username or email
+		// Check for occupied username or email
 		const user = await User.findOne({$or: [{email}, {username}]});
 		if(user) {
 			throw new Error('User already exisits!')
@@ -45,15 +45,15 @@ const authService = {
 	},
 }
 
-async function generateToken (user) {
+async function generateToken (user) { // return token 
 	// Generate token
 	const payload  = {
 		id: user._id,
 		email: user.email,
 		username: user.username
 	};
-	const token = await jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: '2h'});
-	// return token 
+	const headers = { expiresIn: '2h' };
+	const token = await jwt.sign(payload, process.env.JWT_SECRET, headers);
 	return token;
 }
 

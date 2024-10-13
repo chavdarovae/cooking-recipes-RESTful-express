@@ -1,8 +1,9 @@
 // @ts-nocheck
 import bcrypt from "bcryptjs";
 import { model, Schema } from "mongoose";
+import { SALT_ROUNDS } from "../constants.js";
 
-const SALT_ROUNDS = 10;
+
 
 const userSchema = new Schema({
     username: {

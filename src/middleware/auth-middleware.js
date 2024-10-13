@@ -2,13 +2,13 @@
 import { AUTH_COOKIE_NAME } from "../constants.js";
 import jwt from "../lib/jwt.js";
 
-export const authMiddlewar = async (req, res, next) => {
+export const authMiddleware = async (req, res, next) => {
 	const token = req.cookies[AUTH_COOKIE_NAME];
 	if (!token) {
 		return next();
 	}
 
-	// TODO: validate token
+	// validate token
 	try {
 		const decodedToken = await jwt.verify(token, process.env.JWT_SECRET);
 		req.user = decodedToken;
@@ -28,5 +28,5 @@ export const authGuard = async (req, res, next) => {
 	if(!req.isAuthUser) {
 		res.redirect('/auth/login');
 	}
-	newx();
+	next();
 }
