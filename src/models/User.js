@@ -1,4 +1,8 @@
+// @ts-nocheck
+import bcrypt from "bcryptjs";
 import { model, Schema } from "mongoose";
+
+const SALT_ROUNDS = 10;
 
 const userSchema = new Schema({
     username: {
@@ -14,6 +18,12 @@ const userSchema = new Schema({
         required: [true, 'Password is required!']
     }
 });
+
+// hash the password before save
+userSchema.pre('save', async function () {
+	const hash = await bcrypt.hash(this.password, SALT_ROUNDS);
+	this.password = hash;
+}); 
 
 const User = model('User', userSchema);
 

@@ -1,0 +1,61 @@
+// @ts-nocheck
+import bcrypt from "bcryptjs";
+import jwt from "../lib/jwt.js";
+import User from "../models/User.js";
+
+const authService = {
+	register: async (username, email, password, rePassword) => {
+		// TODO: Check mismatch
+		if(password !== rePassword) {
+			throw new Error('Password mismatch!')
+		}
+		// TODO: Check for occupied username or email
+		const user = await User.findOne({$or: [{email}, {username}]});
+		if(user) {
+			throw new Error('User already exisits!')
+		}
+		
+		const newUser = await User.create({
+			username,
+			email,
+			password
+		});
+
+		return  generateToken(newUser);
+	},
+	login: async (email, password) => {
+
+		// get user from db
+		const user = await User.findOne({email});
+
+		// throw error if user does not exist
+		if(!user) {
+			throw new Error('No such registered user!');
+		}
+
+		// check password correct
+		const isValidPass  = await bcrypt.compare(password, user.password);
+		if (!isValidPass) {
+			throw new Error('Incorrect password!');
+		}
+		return generateToken(user);
+	},
+	logout: () => {
+
+	},
+}
+
+async function generateToken (user) {
+	// Generate token
+	const payload  = {
+		id: user._id,
+		email: user.email,
+		username: user.username
+	};
+	const token = await jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: '2h'});
+	// return token 
+	return token;
+}
+
+export default authService;
+
