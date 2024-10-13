@@ -13,7 +13,7 @@ export const authMiddlewar = async (req, res, next) => {
 		const decodedToken = await jwt.verify(token, process.env.JWT_SECRET);
 		req.user = decodedToken;
 		req.isAuthUser = true;
-		
+
 		// allows the templates to see those variables
 		res.locals.user = decodedToken;
 		res.locals.isAuthUser = true;
