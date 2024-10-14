@@ -28,7 +28,12 @@ authController.post('/register', async(req, res) => {
 		//redirect to home
 		res.redirect('/');
 	} catch (error) {
-		res.status(422).render('auth/register', { pageTitle: 'Registration Page', errorMsg: getErrorMessage(error)});
+		res.status(422).render('auth/register', { 
+			pageTitle: 'Registration Page', 
+			errorMsg: getErrorMessage(error),
+			email,
+			username
+		});
 	}
 });
 
@@ -54,7 +59,11 @@ authController.post('/login', async (req, res) => {
 		//redirect to home
 		res.redirect('/');
 	} catch (error) {
-		res.status(422).render('auth/login', { pageTitle: 'Login Page', errorMsg: getErrorMessage(error), email });
+		res.status(422).render('auth/login', { 
+			pageTitle: 'Login Page',
+			errorMsg: getErrorMessage(error), 
+			email 
+		});
 	}
 });
 

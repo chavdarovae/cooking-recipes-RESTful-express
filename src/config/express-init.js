@@ -11,8 +11,6 @@ export default function expressInit(app) {
 
     app.use(cookieParser()); // parses cookie values to object
 
-    app.use(authMiddleware); // custom middleware
-
 	app.use(expressSession({
         secret: process.env.SESSION_SECRET || 'amiSomeSessionSecret',
         resave: false,
@@ -20,5 +18,7 @@ export default function expressInit(app) {
         cookie: { secure: false }
     }));
 
-    app.use(tempData); // allows for error handling without redirecting
+    app.use(authMiddleware); // custom middleware
+
+    app.use(tempData);
 }

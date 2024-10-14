@@ -1,28 +1,27 @@
-@import url("https://fonts.googleapis.com/css2?family=Madimi+One&display=swap");
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Madimi One", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-body {
-  width: 100%;
-  background-image: url(../images/background.webp);
-  background-position: center;
-  background-size: cover;
+  font-family: Helvetica, Arial, sans-serif;
   color: #fff;
 }
 
+#home {
+  width: 100%;
+  height: 100vh;
+  background-image: url(../images/background.jpg);
+  background-position: center;
+  background-size: cover;
+  padding-top: 120px;
+}
+
 nav {
+  background-color: #050912;
   width: 100%;
   padding: 2px 0;
   display: flex;
+  padding-left: 30px;
   align-items: center;
-  background-color: #dbd1c1;
 }
 
 .logo {
@@ -40,42 +39,41 @@ nav ul li {
 }
 
 nav ul li a {
-  color: black;
+  color: #fff;
   text-decoration: none;
 }
 
 .content {
-  margin-top: 5%;
+  margin-left: 60px;
 }
 
 .content h1 {
   font-size: 88px;
   margin-bottom: 15px;
-  text-align: center;
-  color: black;
-  margin-left: 100px;
-  margin-right: 100px;
+}
+
+.content h1 span {
+  color: #096BAB;
 }
 
 .content p {
   line-height: 22px;
-  font-size: 14px;
-  text-align: center;
-  margin-left: 300px;
-  margin-right: 300px;
+  font-size: 26px;
 }
 
-.content .catalog {
+.content strong {
+    color: #2E87CB
+}
+
+.content .buy {
   display: inline-block;
   margin-top: 30px;
-  margin-left: 45%;
-  background: #dbd1c1;
+  background: #2E87CB;
   color: #fff;
   text-decoration: none;
-  padding: 15px 30px;
+  padding: 15px 50px;
   border-radius: 30px;
-  color: black;
-  font-weight: bold;
+  font-size: 20px;
 }
 
 footer p {
@@ -83,30 +81,44 @@ footer p {
   left: 0;
   bottom: 0;
   width: 100%;
-  background-color: #dbd1c1;
-  color: black;
+  background-color: #050912;
+  color: white;
   font-weight: bolder;
   text-align: center;
 }
 
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    border-radius: 8px;
+    background-color: #e7e7e7;
+    border: 1px solid #cacaca;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background-color: #050912;
+}
+
 .errorContainer {
   position: fixed;
-  margin-top:30px;
   right: 100px;
   min-width: 100px;
   display: block;
   z-index: 11111;
-  top: 55px;
+  top: 80px;
   text-align: center;
   border-radius: 20px;
   color: rgb(255, 255, 255);
   height: auto;
   width: 320px;
-  box-shadow: 0 5px 10px #dbd1c1;
+  box-shadow: 0 5px 10px black;
 }
 
 .errorContainer > p {
-  background: #D1491C;
+  background: #2E87CB;
   font-size: 20px;
   padding: 20px;
   height: auto;

@@ -11,12 +11,12 @@ export const authMiddleware = async (req, res, next) => {
 	// validate token
 	try {
 		const decodedToken = await jwt.verify(token, process.env.JWT_SECRET);
-		req.user = decodedToken;
-		req.isAuthUser = true;
+		req.currUser = decodedToken;
+		req.isCurrUserAuth = true;
 
 		// allows the templates to see those variables
-		res.locals.user = decodedToken;
-		res.locals.isAuthUser = true;
+		res.locals.currUser = decodedToken;
+		res.locals.isCurrUserAuth = true;
 	} catch (err) {
 		res.clearCookie(AUTH_COOKIE_NAME);
 		res.redirect('/auth/login');
@@ -25,7 +25,7 @@ export const authMiddleware = async (req, res, next) => {
 }
 
 export const authGuard = async (req, res, next) => {
-	if(!req.isAuthUser) {
+	if(!req.isCurrUserAuth) {
 		res.redirect('/auth/login');
 	}
 	next();

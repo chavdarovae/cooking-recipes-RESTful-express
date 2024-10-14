@@ -1,53 +1,54 @@
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-	<meta charset="UTF-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>{{pageTitle}}</title>
-	<link rel="stylesheet" href="/static/css/styles.css" />
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{pageTitle}} - Gaming Team</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
 </head>
 
 <body>
-	<header class="header">
-		<nav>
-			<img src="/static/images/logo.avif" class="logo" />
-			<ul>
-				<li><a href="/">Home</a></li>
-				<li><a href="#">Search</a></li>
-				<li><a href="#">All Volcanoes</a></li>
-				{{#if isAuthUser}}
-					<li><a href="#">Create Volcano Wiki</a></li>
-					<li><a href="/auth/logout">Logout</a></li>
+    <header class="header">
+        <nav>
+            <img src="/static/images/logo.jpg" class="logo">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/games">All Games Code</a></li>
+				{{#if isCurrUserAuth}}
+                <li><a href="/games/search">Search</a></li>
+                <li><a href="/games/create">Create Game Offer</a></li>
+                <li><a href="/auth/logout">Logout</a></li>
 				{{else}}
-					<li><a href="/auth/login">Login</a></li>
-					<li><a href="/auth/register">Register</a></li>
+                <li><a href="/auth/login">Login</a></li>
+                <li><a href="/auth/register">Register</a></li>
 				{{/if}}
-			</ul>
-				{{#if user}}
-					<span style="margin-right: 20px;">{{user.email}}</span>
-				{{/if}}
-		</nav>
-	</header>
+            </ul>
 
-	<main>
-		<!-- In case of error, you should display div with class "errorContainer" -->
-		<!-- You can choose to display the first error or all of them (error message/s in your opinion) -->
+			{{#if currUser}}
+				<span style="margin-right: 20px;">{{currUser.email}}</span>
+			{{/if}}
+        </nav>
+    </header>
+
+    <main id="home">
 		{{#if errorMsg}}
-		<div>
-			<div class="errorContainer">
-				<p>{{errorMsg}}</p>
+			<div>
+				<div class="errorContainer">
+					<p>{{errorMsg}}</p>
+				</div>
 			</div>
-		</div>
 		{{/if}}
 
 		{{{body}}}
-	</main>
+    </main>
 
-	<footer>
-		<p>&copy JS Back-End 2024</p>
-	</footer>
+    <footer>
+        <p>Back-End 2023</p>
+    </footer>
 
 </body>
 
 </html>
+

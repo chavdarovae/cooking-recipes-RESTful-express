@@ -1,4 +1,5 @@
-export const tempData = (res, req, next) => {
+export const tempData = (req, res, next) => {
+	
     // sets error that lives for two http req cycles
     res.setError = (message) => {
         req.session.error = {
@@ -12,7 +13,7 @@ export const tempData = (res, req, next) => {
             req.session.error = null;
         } else {
             req.session.error.reqCount++;
-            res.locals.errors = req.session.error.message;
+			res.locals.errorMsg = req.session.error.message;
         }
     }
 

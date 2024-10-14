@@ -1,12 +1,21 @@
+#register {
+    width: 100%;
+    height: 100vh;
+    background-image: url(../images/background-2.jpg);
+    background-position: center;
+    background-size: cover;
+    padding-top: 50px;
+  }
+
 .register-box {
     color: white;
     width: 360px;
     height: 500px;
     margin: auto;
-    background-color: #dbd1c1;
-    border: 2px solid black;
+    background-color: #096BAB;
+    border: 2px solid #2E87CB;
     border-radius: 20px;
-    color: black;
+    margin-top: 2%;
 }
 
 .register-box h1 {
@@ -39,6 +48,7 @@
     border: 1px solid gray;
     border-radius: 8px;
     outline: none;
+    color: black;
 }
 
 .register-box input[type="submit"] {
@@ -46,7 +56,7 @@
     height: 35px;
     margin-top: 30px;
     border: none;
-    background-color: #D1491C;
+    background-color: #050912;
     color: white;
     font-size: 15px;
 }
@@ -59,5 +69,5 @@
 }
 
 .register-box p>a {
-    color: #D1491C;
+    color: #050912;
 }
