@@ -1,7 +1,6 @@
 {
-	"name": "skeleton",
+	"name": "cooking-recipes",
 	"version": "1.0.0",
-	"description": "1. Initialise project",
 	"main": "index.js",
 	"type": "module",
 	"scripts": {

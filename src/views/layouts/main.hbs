@@ -3,22 +3,21 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{pageTitle}} - Gaming Team</title>
-    <link rel="stylesheet" href="/static/css/styles.css">
+    <title>{{pageTitle}} Cooking Recipes</title>
+    <link rel="stylesheet" href="/static/styles/styles.css">
 </head>
 
 <body>
-    <header class="header">
+    <header>
         <nav>
-            <img src="/static/images/logo.jpg" class="logo">
+
             <ul>
                 <li><a href="/">Home</a></li>
-                <li><a href="/games">All Games Code</a></li>
+                <li><a href="/recipes">Recipes</a></li>
 				{{#if isCurrUserAuth}}
-                <li><a href="/games/search">Search</a></li>
-                <li><a href="/games/create">Create Game Offer</a></li>
+                <li><a href="/recipes/search">Search</a></li>
+                <li><a href="/recipes/create">Create Game Offer</a></li>
                 <li><a href="/auth/logout">Logout</a></li>
 				{{else}}
                 <li><a href="/auth/login">Login</a></li>
@@ -31,24 +30,19 @@
 			{{/if}}
         </nav>
     </header>
-
-    <main id="home">
+    <main>
 		{{#if errorMsg}}
-			<div>
-				<div class="errorContainer">
-					<p>{{errorMsg}}</p>
-				</div>
+			<div class="error-container">
+				<p>{{errorMsg}}</p>
 			</div>
 		{{/if}}
 
 		{{{body}}}
+
     </main>
-
     <footer>
-        <p>Back-End 2023</p>
+        <p>&copy; 2024 Home Cooking Recipes. All rights reserved.</p>
     </footer>
-
 </body>
 
 </html>
-

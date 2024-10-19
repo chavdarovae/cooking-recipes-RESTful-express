@@ -24,7 +24,6 @@ const authService = {
 		return  generateToken(newUser);
 	},
 	login: async (email, password) => {
-
 		// get user from db
 		const user = await User.findOne({email});
 
