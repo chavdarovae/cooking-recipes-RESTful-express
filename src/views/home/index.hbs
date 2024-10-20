@@ -6,12 +6,10 @@
 <section class="featured-recipes">
 	<h2>Featured Recipes</h2>
 	<div class="recipes">
-		{{#if recipes}}
 		{{#each recipes}}
 		{{>recipe}}
-		{{/each}}
 		{{else}}
 		<p class="no-post">There are no recipes found yet!</p>
-		{{/if}}
+		{{/each}}
 	</div>
 </section>

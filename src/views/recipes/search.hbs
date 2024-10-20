@@ -5,12 +5,10 @@
 		<button type="submit">Search</button>
 	</form>
 	<div class="search-results">
-		{{#if recipes}}
-			{{#each recipes}}
-				{{> recipe}}
-			{{/each}}
+		{{#each recipes}}
+			{{> recipe}}
 		{{else}}
 			<p class="no-match">There are no recipes found yet!</p>
-		{{/if}}
+		{{/each}}
 	</div>
 </section>
