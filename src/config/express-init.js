@@ -1,24 +1,14 @@
 import cookieParser from 'cookie-parser';
+import cors from 'cors';
 import express from 'express';
-import expressSession from 'express-session';
 import { authMiddleware } from '../middleware/auth-middleware.js';
-import { tempData } from '../middleware/temp-data-middleware.js';
 
 export default function expressInit(app) {
-    app.use('/static', express.static('src/public')); // sets up static folder
-
-    app.use(express.urlencoded({extended: false})); // allows to easily read from body
+	app.use(express.json()); // allows to easily read from body
+	
+	app.use(cors()); // allows everything
 
     app.use(cookieParser()); // parses cookie values to object
 
-	app.use(expressSession({
-        secret: process.env.SESSION_SECRET || 'amiSomeSessionSecret',
-        resave: false,
-        saveUninitialized: true,
-        cookie: { secure: false }
-    }));
-
     app.use(authMiddleware); // custom middleware
-
-    app.use(tempData);
 }

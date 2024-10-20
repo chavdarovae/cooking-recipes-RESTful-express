@@ -21,7 +21,9 @@ const authService = {
 			password
 		});
 
-		return  generateToken(newUser);
+		const token = await generateToken(newUser)
+
+		return {newUser, token};
 	},
 	login: async (email, password) => {
 		// get user from db
@@ -37,7 +39,9 @@ const authService = {
 		if (!isValidPass) {
 			throw new Error('Incorrect password!');
 		}
-		return generateToken(user);
+		const token = await generateToken(user)
+
+		return {user, token};
 	},
 	logout: () => {
 

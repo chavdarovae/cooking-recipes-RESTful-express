@@ -6,9 +6,9 @@ import recipeController from "./contollers/recipe-controller.js";
 const routes = Router();
 
 // Add controllers
-routes.use(homeController);
-routes.use('/auth', authController);
-routes.use('/recipes', recipeController);
+routes.use('/api', homeController);
+routes.use('/api/users', authController);
+routes.use('/api/recipes', recipeController);
 
 
 

@@ -10,30 +10,18 @@ const authController = Router();
 /**
  * Register
  */
-authController.get('/register', (req, res) => {
-    res.render('auth/register', { pageTitle: 'Registration Page' });
-});
-
 authController.post('/register', async(req, res) => {
 	// get input 
 	const {username, email, password, rePassword} = req.body;
 
 	try {
-		// call auth service register
-		const token = await authService.register(username, email, password, rePassword);
+		const {newUser, token} = await authService.register(username, email, password, rePassword);
 		
-		// add token to cookie
 		addTokenToCookie(AUTH_COOKIE_NAME, token, res);
 		
-		//redirect to home
-		res.redirect('/');
+		res.status(200).json(newUser);
 	} catch (error) {
-		res.status(422).render('auth/register', { 
-			pageTitle: 'Registration Page', 
-			errorMsg: getErrorMessage(error),
-			email,
-			username
-		});
+		res.status(400).json({errorMsg: getErrorMessage(error)});
 	}
 });
 
@@ -41,29 +29,16 @@ authController.post('/register', async(req, res) => {
 /**
  * Login
  */
-authController.get('/login', (req, res) => {
-    res.render('auth/login', {pageTitle: 'Login Page'});
-});
-
-
 authController.post('/login', async (req, res) => {
 	// get input 
 	const {email, password} = req.body;
     try {
-		// call auth service login
-		const token = await authService.login(email, password);
+		const {user, token} = await authService.login(email, password);
 
-		// add token to cookie
 		addTokenToCookie(AUTH_COOKIE_NAME, token, res);
-
-		//redirect to home
-		res.redirect('/');
+		res.status(200).json(user);
 	} catch (error) {
-		res.status(422).render('auth/login', { 
-			pageTitle: 'Login Page',
-			errorMsg: getErrorMessage(error), 
-			email 
-		});
+		res.status(400).json({errorMsg: getErrorMessage(error)});
 	}
 });
 
