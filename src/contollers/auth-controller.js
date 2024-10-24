@@ -6,19 +6,31 @@ import { getErrorMessage } from "../utils/error-utils.js";
 
 const authController = Router();
 
+/**
+ * ownAccount
+ */
+authController.get('/ownAccount', async(req, res) => {
+	if(!req?.currUser?.email) {
+		return res.status(401).end();
+	} 
+	try {
+		const user = await authService.getOwnAccount(req?.currUser?.email);
+		res.status(200).json(user);
+	} catch (error) {
+		res.status(400).json({errorMsg: getErrorMessage(error)});
+	}
+});
 
 /**
  * Register
  */
 authController.post('/register', async(req, res) => {
 	// get input 
-	const {username, email, password, rePassword} = req.body;
+	const {email, password} = req.body;
+    try {
+		const {newUser, token} = await authService.register(email, password);
 
-	try {
-		const {newUser, token} = await authService.register(username, email, password, rePassword);
-		
 		addTokenToCookie(AUTH_COOKIE_NAME, token, res);
-		
 		res.status(200).json(newUser);
 	} catch (error) {
 		res.status(400).json({errorMsg: getErrorMessage(error)});
@@ -34,7 +46,6 @@ authController.post('/login', async (req, res) => {
 	const {email, password} = req.body;
     try {
 		const {user, token} = await authService.login(email, password);
-
 		addTokenToCookie(AUTH_COOKIE_NAME, token, res);
 		res.status(200).json(user);
 	} catch (error) {
@@ -64,7 +75,11 @@ authController.get('/isAuth',(req, res) => {
  * Private functions
  */
 function addTokenToCookie(cookieName, token, res) {
- 	res.cookie(AUTH_COOKIE_NAME, token, { httpOnly: true });
+ 	res.cookie(AUTH_COOKIE_NAME, token, { 
+		httpOnly: true,
+		sameSite: null,
+		secure: false 
+	});
 };
 
 export default authController;

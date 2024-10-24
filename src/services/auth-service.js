@@ -4,13 +4,21 @@ import jwt from "../lib/jwt.js";
 import User from "../models/User.js";
 
 const authService = {
-	register: async (username, email, password, rePassword) => {
-		// Check mismatch
-		if(password !== rePassword) {
-			throw new Error('Password mismatch!')
+	getOwnAccount: async (email) => {
+		// get user from db
+		const user = await User.findOne({email});
+		console.log(user);
+
+		// throw error if user does not exist
+		if(!user) {
+			throw new Error('No such registered user!');
 		}
+
+		return user;
+	},
+	register: async (username, email, password) => {
 		// Check for occupied username or email
-		const user = await User.findOne({$or: [{email}, {username}]});
+		const user = await User.findOne({email});
 		if(user) {
 			throw new Error('User already exisits!')
 		}
