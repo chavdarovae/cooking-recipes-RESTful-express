@@ -26,9 +26,10 @@ authController.get('/ownAccount', async(req, res) => {
  */
 authController.post('/register', async(req, res) => {
 	// get input 
-	const {email, password} = req.body;
+	const {email, password, username} = req.body;
+	
     try {
-		const {newUser, token} = await authService.register(email, password);
+		const {newUser, token} = await authService.register(username, email, password);
 
 		addTokenToCookie(AUTH_COOKIE_NAME, token, res);
 		res.status(200).json(newUser);
@@ -59,7 +60,7 @@ authController.post('/login', async (req, res) => {
  */
 authController.get('/logout',(req, res) => {
 	res.clearCookie(AUTH_COOKIE_NAME);
-	res.redirect('/');
+	res.status(200).end();
 });
 
 

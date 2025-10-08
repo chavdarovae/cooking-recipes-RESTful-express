@@ -7,7 +7,6 @@ const authService = {
 	getOwnAccount: async (email) => {
 		// get user from db
 		const user = await User.findOne({email});
-		console.log(user);
 
 		// throw error if user does not exist
 		if(!user) {
@@ -19,14 +18,16 @@ const authService = {
 	register: async (username, email, password) => {
 		// Check for occupied username or email
 		const user = await User.findOne({email});
+
+		// throw error if user does not exist
 		if(user) {
-			throw new Error('User already exisits!')
+			throw new Error('Username already exisss!');
 		}
-		
 		const newUser = await User.create({
 			username,
 			email,
-			password
+			password,
+			role: 'USER'
 		});
 
 		const token = await generateToken(newUser)
@@ -61,7 +62,8 @@ async function generateToken (user) { // return token
 	const payload  = {
 		id: user._id,
 		email: user.email,
-		username: user.username
+		username: user.username,
+		role: user.role
 	};
 	const headers = { expiresIn: '2h' };
 	const token = await jwt.sign(payload, process.env.JWT_SECRET, headers);
