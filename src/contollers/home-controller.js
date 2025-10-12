@@ -1,5 +1,6 @@
 import { Router } from "express";
 import recipeService from "../services/recipe-service.js";
+import authService from "../services/auth-service.js";
 import { getErrorMessage } from "../utils/error-utils.js";
 
 const homeController = Router();
@@ -7,13 +8,14 @@ const homeController = Router();
 homeController.get('/', async (req, res) => {
 	const pageTitle = 'Home Page';
 	try {
-		const recipes = await recipeService.getAll().lean();
-		res.render('home', { pageTitle , recipes})
-    } catch (error) {
-		res.render('home', {
-			pageTitle,
-			errorMsg: getErrorMessage(error),
+		const users = (await authService.getAllAccounts())?.length ?? 0;
+		const recipes = (await recipeService.getAll())?.length ?? 0;
+		res.status(200).json({
+			users,
+			recipes,
 		});
+    } catch (error) {
+		res.status(400).json({errorMsg: getErrorMessage(error)});
 	}
 });
 

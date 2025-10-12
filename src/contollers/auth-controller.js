@@ -3,6 +3,7 @@ import { Router } from "express";
 import { AUTH_COOKIE_NAME } from "../constants.js";
 import authService from "../services/auth-service.js";
 import { getErrorMessage } from "../utils/error-utils.js";
+import { authGuard } from "../middleware/auth-middleware.js";
 
 const authController = Router();
 
@@ -15,6 +16,22 @@ authController.get('/ownAccount', async(req, res) => {
 	} 
 	try {
 		const user = await authService.getOwnAccount(req?.currUser?.email);
+		res.status(200).json(user);
+	} catch (error) {
+		res.status(400).json({errorMsg: getErrorMessage(error)});
+	}
+});
+
+
+/**
+ * allAccount
+ */
+authController.get('/accounts',authGuard , async(req, res) => {
+	if(!req?.currUser?.email) {
+		return res.status(401).end();
+	} 
+	try {
+		const user = await authService.getAllAccounts();
 		res.status(200).json(user);
 	} catch (error) {
 		res.status(400).json({errorMsg: getErrorMessage(error)});

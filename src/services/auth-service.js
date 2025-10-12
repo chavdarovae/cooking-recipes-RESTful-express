@@ -15,6 +15,12 @@ const authService = {
 
 		return user;
 	},
+	getAllAccounts: async () => {
+		// get user from db
+		const accounts = await User.find();
+	
+		return accounts;
+	},
 	register: async (username, email, password) => {
 		// Check for occupied username or email
 		const user = await User.findOne({email});
