@@ -13,7 +13,7 @@ const recipeSchema = new Schema({
         type: String,
         required: [true, 'The ingredients is required!'],
         minLength: [ 10, 'The ingredients should be at least 10 characters long!'],
-		maxLength: [ 200, 'The description should be at most 200 characters long!'],
+		maxLength: [ 400, 'The description should be at most 200 characters long!'],
     },
 	instructions: {
         type: String,

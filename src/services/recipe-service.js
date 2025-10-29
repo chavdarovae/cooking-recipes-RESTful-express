@@ -1,14 +1,20 @@
 // @ts-nocheck
 
 import Recipe from "../models/Recipe.js";
+import mongoose from "mongoose";
 
 const recipeService = {
 	getAll(query) {
 		const filter = {};
 
 		if (query?.search) {
-			filter.title = { $regex: new RegExp(query?.search) };
+			filter.title = { $regex: new RegExp(query?.search.toLowerCase()), $options: "i"  };
 		}
+
+		if (query?.owner) {	
+			filter.owner = new mongoose.Types.ObjectId(query?.owner);
+		}
+		
 		return Recipe.find(filter);
 	},
 	async getOneById(id, ownerId) {
