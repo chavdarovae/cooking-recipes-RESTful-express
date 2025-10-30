@@ -30,7 +30,6 @@ recipeController.post('/', authGuard, async (req, res) => {
 });
 
 recipeController.get('/:id', authGuard, async (req, res) => {
-	const pageTitle = 'Recipe details';
 	try {
 		const recipe = await recipeService.getOneById(req.params.id, req.currUser._id);
 		res.status(200).json(recipe);

@@ -6,27 +6,55 @@ import User from "../models/User.js";
 const authService = {
 	getOwnAccount: async (email) => {
 		// get user from db
-		const user = await User.findOne({email});
+		const user = await User.findOne({ email });
 
 		// throw error if user does not exist
-		if(!user) {
+		if (!user) {
 			throw new Error('No such registered user!');
 		}
 
 		return user;
 	},
-	getAllAccounts: async () => {
-		// get user from db
-		const accounts = await User.find();
-	
-		return accounts;
+	getOneById: async (id) => {
+
+		const user = await User.findById(id);
+		if (!user) {
+			throw new Error('This user was not found!');
+		}
+		return user;
+	},
+	updateOneById: async (id, editedUser) => {
+
+		const user = await User.findByIdAndUpdate(id, editedUser, { runValidators: true });
+		if (!user) {
+			throw new Error('This user was not found!');
+		}
+		return user;
+	},
+	getAllAccounts: (query) => {
+		const filter = {};
+
+		if (query?.search) {
+			const escaped = query.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+			const regex = new RegExp(escaped, 'i'); // 'i' = case-insensitive
+			filter.$or = [
+				{ username: { $regex: regex } },
+				{ email: { $regex: regex } }
+			];
+		}
+
+		if (query?.role) {
+			filter.role = query?.role;
+		}
+
+		return User.find(filter);
 	},
 	register: async (username, email, password) => {
 		// Check for occupied username or email
-		const user = await User.findOne({email});
+		const user = await User.findOne({ email });
 
 		// throw error if user does not exist
-		if(user) {
+		if (user) {
 			throw new Error('Username already exisss!');
 		}
 		const newUser = await User.create({
@@ -38,34 +66,34 @@ const authService = {
 
 		const token = await generateToken(newUser)
 
-		return {newUser, token};
+		return { newUser, token };
 	},
 	login: async (email, password) => {
 		// get user from db
-		const user = await User.findOne({email});
+		const user = await User.findOne({ email });
 
 		// throw error if user does not exist
-		if(!user) {
+		if (!user) {
 			throw new Error('No such registered user!');
 		}
 
 		// check password correct
-		const isValidPass  = await bcrypt.compare(password, user.password);
+		const isValidPass = await bcrypt.compare(password, user.password);
 		if (!isValidPass) {
 			throw new Error('Incorrect password!');
 		}
 		const token = await generateToken(user)
 
-		return {user, token};
+		return { user, token };
 	},
 	logout: () => {
 
 	},
 }
 
-async function generateToken (user) { // return token 
+async function generateToken(user) { // return token 
 	// Generate token
-	const payload  = {
+	const payload = {
 		id: user._id,
 		email: user.email,
 		username: user.username,

@@ -46,7 +46,7 @@ const recipeService = {
 		if (currUserId === recipe?.owner?._id?.toString()) {
 			throw new Error('You are not authorised for this operation!');
 		}
-		if (recipe?.boughtBy?.map(v => v._id.toString())?.includes(currUserId)) {
+		if (recipe?.recommendList?.map(v => v._id.toString())?.includes(currUserId)) {
 			throw new Error('You have already recommended this recipe!');
 		}
 	}

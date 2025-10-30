@@ -6,7 +6,6 @@ import { getErrorMessage } from "../utils/error-utils.js";
 const homeController = Router();
 
 homeController.get('/', async (req, res) => {
-	const pageTitle = 'Home Page';
 	try {
 		const users = (await authService.getAllAccounts())?.length ?? 0;
 		const recipes = (await recipeService.getAll())?.length ?? 0;

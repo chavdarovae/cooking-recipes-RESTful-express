@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { Router } from "express";
-import { AUTH_COOKIE_NAME } from "../constants.js";
+import { AUTH_COOKIE_NAME, USER_ROLES } from "../constants.js";
 import authService from "../services/auth-service.js";
 import { getErrorMessage } from "../utils/error-utils.js";
 import { authGuard } from "../middleware/auth-middleware.js";
@@ -30,8 +30,40 @@ authController.get('/accounts',authGuard , async(req, res) => {
 	if(!req?.currUser?.email) {
 		return res.status(401).end();
 	} 
+	const query = req.query;
 	try {
-		const user = await authService.getAllAccounts();
+		const user = await authService.getAllAccounts(query);
+		res.status(200).json(user);
+	} catch (error) {
+		res.status(400).json({errorMsg: getErrorMessage(error)});
+	}
+});
+
+/**
+ * getAccountById
+ */
+authController.get('/accounts/:id', authGuard , async(req, res) => {
+	if (req?.currUser?.role !== USER_ROLES[USER_ROLES.length - 1]) {
+		return res.status(403).end();
+	} 
+	try {
+		const user = await authService.getOneById(req.params.id);
+		res.status(200).json(user);
+	} catch (error) {
+		res.status(400).json({errorMsg: getErrorMessage(error)});
+	}
+});
+
+/**
+ * updateAccountById
+ */
+authController.put('/accounts/:id', authGuard , async(req, res) => {
+	if (req?.currUser?.role !== USER_ROLES[USER_ROLES.length - 1]) {
+		return res.status(403).end();
+	} 
+	const entityId = req.params.id;
+	try {
+		const user = await authService.updateOneById(entityId, req.body);
 		res.status(200).json(user);
 	} catch (error) {
 		res.status(400).json({errorMsg: getErrorMessage(error)});
