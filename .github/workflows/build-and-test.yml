@@ -1,4 +1,4 @@
-name: Deploy Cooking Recipes RESTful Express Application to Render
+name: Deploy Cooking Recipes RESTful Express Application to Render!
 
 on:
     push:
